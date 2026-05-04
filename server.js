@@ -8,7 +8,7 @@ dotenv.config();
 connectDB();
 
 const app = express();
-app.use(cors());
+app.use(cors({ origin: 'https://taskflow-front-blush.vercel.app' }));
 app.use(express.json());
 
 // Routes (add later)
@@ -19,5 +19,3 @@ app.use('/api/tasks', require('./routes/tasks'));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server on port ${PORT}`));
-
-app.use(cors({ origin: '*' }));
